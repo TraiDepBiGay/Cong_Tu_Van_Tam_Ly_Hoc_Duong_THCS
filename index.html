@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mảnh Ghép Độc Bản – Cổng Tư Vấn Tâm Lý & Tôn Trọng Sự Khác Biệt THCS</title>
+<style>
+  :root {
+    --primary: #2B7A78;
+    --primary-light: #DEF2F1;
+    --secondary: #F4A261;
+    --accent: #E76F51;
+    --bg: #FAF9F6;
+    --text: #17252A;
+    --muted: #5C6B73;
+    --white: #FFFFFF;
+    --radius: 16px;
+    --shadow: 0 8px 24px rgba(23, 37, 42, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  body { background-color: var(--bg); color: var(--text); line-height: 1.6; scroll-behavior: smooth; }
+  header {
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    padding: 14px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .logo { font-size: 1.25rem; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+  .logo span { background: var(--secondary); color: var(--white); padding: 2px 8px; border-radius: 8px; font-size: 0.85rem; }
+  nav { display: flex; gap: 18px; flex-wrap: wrap; }
+  nav a { text-decoration: none; color: var(--text); font-weight: 600; font-size: 0.95rem; transition: color 0.2s; }
+  nav a:hover { color: var(--primary); }
+
+  .hero {
+    background: linear-gradient(135deg, #2B7A78 0%, #3AAFA9 100%);
+    color: var(--white);
+    padding: 64px 5% 72px;
+    text-align: center;
+    border-bottom-left-radius: 36px;
+    border-bottom-right-radius: 36px;
+  }
+  .hero .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .hero h1 { font-size: 2.3rem; max-width: 820px; margin: 0 auto 16px; line-height: 1.3; }
+  .hero p { font-size: 1.1rem; max-width: 680px; margin: 0 auto 28px; opacity: 0.95; }
+  .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    font-size: 0.98rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.15); }
+  .btn-primary { background: var(--secondary); color: var(--white); }
+  .btn-outline { background: var(--white); color: var(--primary); }
+
+  section { padding: 56px 5%; max-width: 1120px; margin: 0 auto; }
+  .sec-title { text-align: center; margin-bottom: 36px; }
+  .sec-title h2 { font-size: 1.85rem; color: var(--primary); margin-bottom: 8px; }
+  .sec-title p { color: var(--muted); max-width: 620px; margin: 0 auto; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: var(--shadow);
+    border-top: 5px solid var(--primary);
+  }
+  .card.orange { border-top-color: var(--secondary); }
+  .card.coral { border-top-color: var(--accent); }
+  .card h3 { font-size: 1.2rem; margin-bottom: 10px; color: var(--text); }
+  .card p { color: var(--muted); font-size: 0.95rem; }
+
+  /* Interactive Card Game */
+  .flashcard-box {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: var(--shadow);
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+    border: 2px solid var(--primary-light);
+  }
+  .tag-cat {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    margin-bottom: 14px;
+  }
+  .situation-text { font-size: 1.15rem; font-weight: 600; margin-bottom: 20px; min-height: 72px; }
+  .advice-box {
+    background: #FFF8F0;
+    border-left: 4px solid var(--secondary);
+    padding: 16px;
+    border-radius: 8px;
+    text-align: left;
+    margin-bottom: 20px;
+    display: none;
+    font-size: 0.95rem;
+  }
+  .card-controls { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* Anonymous Mailbox & Booking */
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; }
+  .form-card { background: var(--white); padding: 28px; border-radius: var(--radius); box-shadow: var(--shadow); }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 0.92rem; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #D8E2DC;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary); }
+  .msg-alert {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-weight: 600;
+    display: none;
+    font-size: 0.9rem;
+  }
+
+  /* Wall of Kindness */
+  .wall-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 24px; }
+  .sticky-note {
+    background: #FEF9C3;
+    padding: 18px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    font-size: 0.95rem;
+    position: relative;
+  }
+  .sticky-note:nth-child(2n) { background: #E0F2FE; }
+  .sticky-note:nth-child(3n) { background: #FCE7F3; }
+  .sticky-author { margin-top: 10px; font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+
+  footer {
+    background: var(--text);
+    color: var(--white);
+    text-align: center;
+    padding: 32px 5%;
+    margin-top: 48px;
+    font-size: 0.9rem;
+  }
+  footer p { opacity: 0.85; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🧩 Mảnh Ghép Độc Bản <span>THCS</span></div>
+  <nav>
+    <a href="#gioi-thieu">Nhóm Tư Vấn</a>
+    <a href="#the-bai">Thẻ Tình Huống</a>
+    <a href="#ho-tro">Hộp Thư & Đặt Lịch</a>
+    <a href="#cam-ket">Cây Tôn Trọng</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="badge">Dự án KHKT Học đường • Nhóm Tư Vấn Tâm Lý THCS</div>
+  <h1>Lắng Nghe – Thấu Cảm – Tôn Trọng Sự Khác Biệt</h1>
+  <p>Không gian an toàn, bảo mật dành cho học sinh THCS chia sẻ câu chuyện cá nhân, vượt qua định kiến và tự tin tỏa sáng với bản sắc riêng của chính mình.</p>
+  <div class="hero-btns">
+    <a href="#ho-tro" class="btn btn-primary">Gửi Thư Ẩn Danh Ngay</a>
+    <a href="#the-bai" class="btn btn-outline">Thử Thách Thẻ Tình Huống</a>
+  </div>
+</div>
+
+<section id="gioi-thieu">
+  <div class="sec-title">
+    <h2>Không Gian Hỗ Trợ Tâm Lý Học Đường</h2>
+    <p>Ba kênh đồng hành miễn phí và bảo mật tuyệt đối dành cho mọi học sinh trong trường.</p>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <h3>💌 Hộp Thư Ẩn Danh</h3>
+      <p>Bạn không cần để lại tên thật. Mọi tâm sự về áp lực ngoại hình, tính cách hay bị trêu chọc đều được lắng nghe và phản hồi bằng sự tôn trọng.</p>
+    </div>
+    <div class="card orange">
+      <h3>🤝 Trò Chuyện 1–1</h3>
+      <p>Đặt lịch gặp trực tiếp hoặc trực tuyến cùng đội ngũ "Đại sứ Thấu cảm" và thầy cô Phòng Tham vấn tâm lý học đường vào giờ ra chơi.</p>
+    </div>
+    <div class="card coral">
+      <h3>📘 Sổ Tay Hộ Chiếu Thấu Cảm</h3>
+      <p>Cẩm nang bỏ túi trang bị quy tắc ứng xử <strong>3 KHÔNG – 3 NÊN</strong> và kỹ năng tự bảo vệ bản thân trước những lời đùa kém duyên.</p>
+    </div>
+  </div>
+</section>
+
+<section id="the-bai">
+  <div class="sec-title">
+    <h2>Bộ Thẻ Tình Huống "Tôi Là Độc Bản"</h2>
+    <p>Bấm chọn thẻ ngẫu nhiên để cùng suy ngẫm cách ứng xử văn minh trong các tình huống thực tế.</p>
+  </div>
+  <div class="flashcard-box">
+    <div class="tag-cat" id="cardCat">Khác biệt Ngoại hình</div>
+    <div class="situation-text" id="cardText">Minh có thân hình mũm mĩm và thường bị một nhóm bạn đặt biệt danh trêu chọc. Khi Minh tỏ ra khó chịu, nhóm bạn nói: "Đùa chút cho vui mà cũng giận".</div>
+    <div class="advice-box" id="cardAdvice">
+      <strong>💡 Gợi ý ứng xử tôn trọng:</strong> Khi người trong cuộc không cười, đó không phải là trò đùa. Hãy dừng việc gọi biệt danh ngay lập tức, xin lỗi chân thành và lên tiếng bảo vệ bạn nếu thấy người khác tiếp tục trêu chọc.
+    </div>
+    <div class="card-controls">
+      <button class="btn btn-outline" style="border:2px solid var(--primary);" onclick="toggleAdvice()">Xem Gợi Ý Ứng Xử</button>
+      <button class="btn btn-primary" onclick="nextCard()">Rút Thẻ Tiếp Theo ➔</button>
+    </div>
+  </div>
+</section>
+
+<section id="ho-tro">
+  <div class="sec-title">
+    <h2>Kết Nối Với Nhóm Tư Vấn</h2>
+    <p>Mọi thông tin bạn gửi đều được mã hóa và bảo mật theo nguyên tắc đạo đức tham vấn học đường.</p>
+  </div>
+  <div class="two-col">
+    <div class="form-card">
+      <h3 style="color:var(--primary); margin-bottom:14px;">📩 Gửi Tâm Sự Ẩn Danh</h3>
+      <div class="form-group">
+        <label>Biệt danh của bạn (không cần ghi tên thật)</label>
+        <input type="text" id="anonName" placeholder="Ví dụ: Mảnh ghép xanh, Mèo nhỏ...">
+      </div>
+      <div class="form-group">
+        <label>Chủ đề bạn đang gặp phải</label>
+        <select id="anonTopic">
+          <option>Bị trêu chọc về ngoại hình / giọng nói</option>
+          <option>Áp lực vì sở thích / tính cách khác số đông</option>
+          <option>Bị cô lập hoặc bắt nạt trên mạng xã hội</option>
+          <option>Muốn chia sẻ câu chuyện tích cực</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Điều bạn muốn chia sẻ</label>
+        <textarea id="anonMsg" rows="4" placeholder="Hãy viết ra suy nghĩ của bạn, chúng mình luôn ở đây lắng nghe..."></textarea>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="submitAnon()">Gửi Thư Bảo Mật</button>
+      <div class="msg-alert" id="anonAlert">✅ Thư của bạn đã được gửi ẩn danh tới Nhóm Tư Vấn Tâm Lý. Cảm ơn bạn đã tin tưởng chia sẻ!</div>
+    </div>
+
+    <div class="form-card">
+      <h3 style="color:var(--accent); margin-bottom:14px;">📅 Đặt Lịch Trò Chuyện 1–1</h3>
+      <div class="form-group">
+        <label>Tên hoặc ký hiệu liên hệ</label>
+        <input type="text" id="bookName" placeholder="Ví dụ: An - Lớp 7A">
+      </div>
+      <div class="form-group">
+        <label>Hình thức trao đổi mong muốn</label>
+        <select id="bookType">
+          <option>Gặp trực tiếp tại Phòng Tham vấn tâm lý trường</option>
+          <option>Nhắn tin trực tuyến cùng Đại sứ Thấu cảm</option>
+          <option>Trao đổi cùng Giáo viên phụ trách tâm lý</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Khung giờ thuận tiện</label>
+        <select id="bookTime">
+          <option>Giờ ra chơi buổi sáng (9h30 - 9h50)</option>
+          <option>Giờ nghỉ trưa (11h30 - 12h15)</option>
+          <option>Sau giờ tan học buổi chiều (16h45 - 17h15)</option>
+        </select>
+      </div>
+      <button class="btn btn-outline" style="width:100%; border:2px solid var(--accent); color:var(--accent);" onclick="submitBook()">Xác Nhận Đặt Lịch</button>
+      <div class="msg-alert" id="bookAlert">✅ Đã ghi nhận lịch hẹn! Đại sứ Thấu cảm sẽ kết nối với bạn đúng khung giờ đã chọn.</div>
+    </div>
+  </div>
+</section>
+
+<section id="cam-ket">
+  <div class="sec-title">
+    <h2>🌳 Cây Thông Điệp – Bức Tường Tôn Trọng</h2>
+    <p>Cùng viết lên một lời cam kết hành động để xây dựng lớp học thân thiện, không định kiến.</p>
+  </div>
+  <div style="max-width:640px; margin:0 auto; display:flex; gap:10px; flex-wrap:wrap;">
+    <input type="text" id="pledgeInput" style="flex:1; padding:12px 16px; border-radius:24px; border:1.5px solid #CCC;" placeholder="Nhập lời cam kết của bạn (VD: Tôi sẽ không đặt biệt danh chế giễu bạn)...">
+    <button class="btn btn-primary" onclick="addPledge()">Dán Lên Cây 🍃</button>
+  </div>
+  <div class="wall-grid" id="wallGrid">
+    <div class="sticky-note">
+      "Mình cam kết sẽ luôn lắng nghe ý kiến của các bạn hướng nội trong nhóm mà không ngắt lời."
+      <div class="sticky-author">— Học sinh Khối 8</div>
+    </div>
+    <div class="sticky-note">
+      "Mỗi người là một mảnh ghép độc bản. Tớ sẽ không hùa theo đám đông trêu chọc ngoại hình của bất kỳ ai."
+      <div class="sticky-author">— Đại sứ Thấu cảm 7B</div>
+    </div>
+    <div class="sticky-note">
+      "Con trai thích nấu ăn hay vẽ tranh đều rất ngầu! Tôn trọng sở thích riêng của mọi người."
+      <div class="sticky-author">— Bạn ẩn danh</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Dự án KHKT: Thực trạng và giải pháp nâng cao hành vi ứng xử tôn trọng sự khác biệt trong nhân dạng của học sinh THCS</strong></p>
+  <p>Nhóm tác giả: Ngô Xuân Mai – Ngô Khánh Đan • Nhóm Tư Vấn Tâm Lý Học Đường THCS</p>
+</footer>
+
+<script>
+  const cards = [
+    {
+      cat: "Khác biệt Ngoại hình",
+      text: "Minh có thân hình mũm mĩm và thường bị một nhóm bạn đặt biệt danh trêu chọc. Khi Minh tỏ ra khó chịu, nhóm bạn nói: 'Đùa chút cho vui mà cũng giận'.",
+      advice: "Khi người trong cuộc không cười, đó không phải là trò đùa. Hãy dừng việc gọi biệt danh ngay lập tức, xin lỗi chân thành và lên tiếng bảo vệ bạn."
+    },
+    {
+      cat: "Khác biệt Sở thích & Giới tính",
+      text: "Huy rất thích thêu thùa và nấu ăn. Khi Huy khoe chiếc khăn tự đan, vài bạn nam cười ồ lên và chê Huy 'ẻo lả, làm việc của con gái'.",
+      advice: "Đam mê và sự khéo léo không phân biệt giới tính. Hãy khen ngợi sự kiên nhẫn của Huy và tôn trọng sở thích lành mạnh của mỗi cá nhân."
+    },
+    {
+      cat: "Khác biệt Tính cách",
+      text: "Mai là người hướng nội, giờ ra chơi thường ngồi đọc sách một mình. Các bạn cùng bàn cho rằng Mai 'chảnh, khinh người, không hòa đồng'.",
+      advice: "Người hướng nội nạp năng lượng bằng sự yên tĩnh chứ không phải do chảnh. Hãy tôn trọng không gian riêng và trò chuyện nhẹ nhàng với Mai khi làm việc nhóm."
+    },
+    {
+      cat: "Khác biệt Vùng miền",
+      text: "Hùng mới chuyển từ vùng quê lên học, giọng nói vẫn mang âm hưởng địa phương. Mỗi lần Hùng đọc bài, vài bạn phía dưới lại nhại theo để gây cười.",
+      advice: "Giọng nói quê hương là bản sắc đáng tự hào. Cả lớp hãy vỗ tay động viên sự tự tin của Hùng và nhắc nhở các bạn ngừng việc nhại giọng."
+    },
+    {
+      cat: "Ứng xử Không gian mạng",
+      text: "Trên nhóm chat lớp, một bạn chụp trộm biểu cảm ngáp ngủ của Nhi và chế thành ảnh meme để cả lớp cùng bình luận trêu đùa.",
+      advice: "Chụp trộm và chế ảnh người khác là xâm phạm quyền riêng tư. Hãy yêu cầu gỡ ảnh ngay lập tức và không chia sẻ hay thả biểu cảm cười cợt."
+    }
+  ];
+  let currentIdx = 0;
+
+  function toggleAdvice() {
+    const box = document.getElementById("cardAdvice");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+  }
+
+  function nextCard() {
+    currentIdx = (currentIdx + 1) % cards.length;
+    document.getElementById("cardCat").innerText = cards[currentIdx].cat;
+    document.getElementById("cardText").innerText = cards[currentIdx].text;
+    document.getElementById("cardAdvice").innerHTML = "<strong>💡 Gợi ý ứng xử tôn trọng:</strong> " + cards[currentIdx].advice;
+    document.getElementById("cardAdvice").style.display = "none";
+  }
+
+  function submitAnon() {
+    const msg = document.getElementById("anonMsg").value.trim();
+    if (!msg) { alert("Bạn hãy nhập nội dung muốn chia sẻ nhé!"); return; }
+    document.getElementById("anonAlert").style.display = "block";
+    document.getElementById("anonMsg").value = "";
+  }
+
+  function submitBook() {
+    const name = document.getElementById("bookName").value.trim();
+    if (!name) { alert("Bạn hãy nhập tên hoặc ký hiệu để nhóm liên hệ nhé!"); return; }
+    document.getElementById("bookAlert").style.display = "block";
+    document.getElementById("bookName").value = "";
+  }
+
+  function addPledge() {
+    const input = document.getElementById("pledgeInput");
+    const val = input.value.trim();
+    if (!val) return;
+    const grid = document.getElementById("wallGrid");
+    const note = document.createElement("div");
+    note.className = "sticky-note";
+    note.innerHTML = `"${val.replace(/</g, "&lt;")}"<div class="sticky-author">— Thành viên mới dán</div>`;
+    grid.prepend(note);
+    input.value = "";
+  }
+</script>
+</body>
+</html>
